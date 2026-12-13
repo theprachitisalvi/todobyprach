@@ -8,6 +8,9 @@
   --secondary: light-dark(#525252, #a3a3a3);
   --divider: light-dark(#e5e5e5, #333333);
   --ring: light-dark(#005fcc, #70b7ff);
+  /* Public landing page: near-white canvas with white hairline cards. */
+  --canvas: light-dark(#fafafa, #0a0a0a);
+  --card: light-dark(#ffffff, #171717);
 }
 :root[data-theme="light"] { color-scheme: light; }
 :root[data-theme="dark"] { color-scheme: dark; }
@@ -18,9 +21,28 @@
   --color-secondary: var(--secondary);
   --color-divider: var(--divider);
   --color-ring: var(--ring);
+  --color-canvas: var(--canvas);
+  --color-card: var(--card);
   --radius-sm: 6px;
+  --font-sans: "Geist", "Inter", Arial, sans-serif;
+  --font-mono: "Geist Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
 }
 @layer base {
+  html { scroll-behavior: smooth; }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+  }
   body { background-color: var(--surface); color: var(--ink); }
   :focus-visible { outline: 2px solid var(--ring); outline-offset: 3px; }
+}
+
+/* The hero's mesh gradient: the page's only decorative color. */
+@utility mesh-gradient {
+  background:
+    radial-gradient(40% 50% at 18% 40%, #00dfd8 0%, transparent 70%),
+    radial-gradient(40% 55% at 38% 60%, #007cf0 0%, transparent 70%),
+    radial-gradient(38% 50% at 60% 38%, #7928ca 0%, transparent 70%),
+    radial-gradient(36% 50% at 78% 62%, #ff0080 0%, transparent 70%),
+    radial-gradient(30% 45% at 92% 35%, #f9cb28 0%, transparent 70%);
+  filter: blur(48px);
 }

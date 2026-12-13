@@ -3,7 +3,7 @@ import { expect, test } from 'vitest';
 
 const theme = readFileSync('src/styles/site-theme.css', 'utf8');
 test('each theme provides the essential UI colors', () => {
-  for (const role of ['surface', 'ink', 'panel', 'secondary', 'divider', 'ring']) {
+  for (const role of ['surface', 'ink', 'panel', 'secondary', 'divider', 'ring', 'canvas', 'card']) {
     expect(theme).toContain(`--${role}: light-dark(`);
   }
 });
@@ -22,7 +22,7 @@ test('text and background contrast meets WCAG AA in both themes', () => {
   }
   for (const role of ['ink', 'secondary']) {
     const fg = luminances(role);
-    for (const bg of ['surface', 'panel']) {
+    for (const bg of ['surface', 'panel', 'canvas', 'card']) {
       luminances(bg).forEach((value, i) => {
         expect((Math.max(fg[i], value) + 0.05) / (Math.min(fg[i], value) + 0.05)).toBeGreaterThanOrEqual(4.5);
       });

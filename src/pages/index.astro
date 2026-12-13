@@ -1,17 +1,439 @@
 ---
 import '../styles/site-theme.css';
+
+const productName = 'Listwise';
+
+const starterTasks = [
+  { text: 'Draft the Q1 launch email', done: true },
+  { text: 'Book dentist appointment', done: false },
+  { text: 'Review Maya’s design notes', done: false },
+  { text: 'Water the plants', done: false },
+];
+
+const features = [
+  {
+    title: 'Capture in a second',
+    body: 'Type “Call Sam tomorrow 4pm #work” and Listwise fills in the date, time and project for you.',
+    icon: 'M12 5v14M5 12h14',
+  },
+  {
+    title: 'A calm Today view',
+    body: 'Only what matters now. Overdue tasks roll forward quietly instead of shouting in red.',
+    icon: 'M8 3v3M16 3v3M4 9h16M5 5h14a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1Z',
+  },
+  {
+    title: 'Keyboard first',
+    body: 'Add, complete, reschedule and search without leaving the keys. Press ? to see every shortcut.',
+    icon: 'M4 7h16v10H4zM7 10h.01M10 10h.01M13 10h.01M16 10h.01M8 14h8',
+  },
+  {
+    title: 'Projects and tags',
+    body: 'Group work into projects, cut across them with tags, and save any filter as a list.',
+    icon: 'M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2Z',
+  },
+  {
+    title: 'Reminders that respect you',
+    body: 'One nudge at the right time, on the device you are using. Snooze with a single tap.',
+    icon: 'M6 8a6 6 0 1 1 12 0c0 7 3 8 3 8H3s3-1 3-8M10 20a2 2 0 0 0 4 0',
+  },
+  {
+    title: 'Works offline, syncs everywhere',
+    body: 'Lists live on your device first and sync the moment you are back online.',
+    icon: 'M7 18a4 4 0 0 1-.8-7.9A6 6 0 0 1 17.7 9 4.5 4.5 0 0 1 17 18Z',
+  },
+];
+
+const plans = [
+  {
+    name: 'Free',
+    price: '$0',
+    period: 'forever',
+    blurb: 'Everything you need for personal lists.',
+    perks: ['Unlimited tasks', '5 projects', 'Reminders on one device', 'Web, iOS and Android'],
+    cta: 'Start for free',
+    featured: false,
+  },
+  {
+    name: 'Pro',
+    price: '$4',
+    period: 'per month',
+    blurb: 'For people who run their life from a list.',
+    perks: ['Unlimited projects', 'Reminders on every device', 'Saved filters', 'Calendar sync'],
+    cta: 'Try Pro free for 14 days',
+    featured: true,
+  },
+  {
+    name: 'Team',
+    price: '$8',
+    period: 'per member / month',
+    blurb: 'Shared lists for small teams.',
+    perks: ['Everything in Pro', 'Shared projects', 'Assignees and comments', 'Admin controls'],
+    cta: 'Start a team',
+    featured: false,
+  },
+];
+
+const faqs = [
+  {
+    q: 'Can I import from another to-do app?',
+    a: 'Yes. Listwise imports CSV files and plain-text lists, keeping due dates and projects where they exist.',
+  },
+  {
+    q: 'What happens to my tasks if I stop paying?',
+    a: 'Nothing is deleted. Your account moves to the Free plan and every task stays readable and editable.',
+  },
+  {
+    q: 'Does it work without an internet connection?',
+    a: 'Yes. Every change is saved on your device first and synced when you reconnect.',
+  },
+  {
+    q: 'Is my data private?',
+    a: 'Your lists are encrypted in transit and at rest, and we never sell or share them.',
+  },
+];
+
+const pill =
+  'inline-flex h-11 items-center justify-center rounded-full px-5 text-base font-medium transition-colors motion-reduce:transition-none';
+const pillPrimary = `${pill} bg-ink text-canvas hover:opacity-90`;
+const pillSecondary = `${pill} border border-divider bg-card text-ink hover:bg-panel`;
+const eyebrow = 'font-mono text-xs font-medium uppercase tracking-wider text-secondary';
+const sectionHeading = 'text-3xl font-semibold tracking-[-1.28px] text-ink sm:text-[32px] sm:leading-10';
 ---
 
 <html lang="en">
-	<head>
-		<meta charset="utf-8" />
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<link rel="icon" href="/favicon.ico" />
-		<meta name="viewport" content="width=device-width" />
-		<meta name="generator" content={Astro.generator} />
-		<title>Astro</title>
-	</head>
-	<body>
-		<h1>Astro</h1>
-	</body>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="generator" content={Astro.generator} />
+    <title>{productName} — the to-do list that gets out of your way</title>
+    <meta
+      name="description"
+      content="Listwise is a calm, keyboard-first to-do app. Capture tasks in a second, plan your day in one view and sync across every device."
+    />
+    <meta name="theme-color" content="#fafafa" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#0a0a0a" media="(prefers-color-scheme: dark)" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" href="/favicon.ico" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap"
+    />
+  </head>
+  <body class="bg-canvas font-sans text-sm text-secondary antialiased">
+    <a
+      href="#main"
+      class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:rounded-sm focus:bg-ink focus:px-3 focus:py-2 focus:text-canvas"
+    >
+      Skip to content
+    </a>
+
+    <header class="sticky top-0 z-40 border-b border-divider bg-canvas/80 backdrop-blur-md">
+      <nav aria-label="Main" class="mx-auto flex h-16 max-w-6xl items-center justify-between gap-4 px-6">
+        <a href="/" class="flex items-center gap-2 text-base font-semibold tracking-[-0.4px] text-ink">
+          <svg viewBox="0 0 24 24" class="size-6" aria-hidden="true">
+            <rect x="2" y="2" width="20" height="20" rx="6" fill="currentColor"></rect>
+            <path d="m7.5 12.5 3 3 6-7" fill="none" stroke="var(--canvas)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"></path>
+          </svg>
+          {productName}
+        </a>
+        <ul class="hidden items-center gap-1 md:flex">
+          <li><a href="#features" class="rounded-full px-3 py-2 hover:bg-panel hover:text-ink">Features</a></li>
+          <li><a href="#quick-add" class="rounded-full px-3 py-2 hover:bg-panel hover:text-ink">Quick add</a></li>
+          <li><a href="#pricing" class="rounded-full px-3 py-2 hover:bg-panel hover:text-ink">Pricing</a></li>
+          <li><a href="#faq" class="rounded-full px-3 py-2 hover:bg-panel hover:text-ink">FAQ</a></li>
+        </ul>
+        <div class="flex items-center gap-2">
+          <a href="#pricing" class="inline-flex h-9 items-center rounded-sm border border-divider bg-card px-3 font-medium text-ink hover:bg-panel">Log in</a>
+          <a href="#pricing" class="inline-flex h-9 items-center rounded-sm bg-ink px-3 font-medium text-canvas hover:opacity-90">Sign up</a>
+        </div>
+      </nav>
+    </header>
+
+    <main id="main">
+      <!-- Hero -->
+      <section class="relative isolate overflow-hidden px-6 pt-24 pb-24 sm:pt-32">
+        <div class="mx-auto max-w-3xl text-center">
+          <p class={eyebrow}>Tasks, finally quiet</p>
+          <h1 class="mt-5 text-[40px] leading-[44px] font-semibold tracking-[-2px] text-balance text-ink sm:text-5xl sm:leading-[52px] sm:tracking-[-2.4px]">
+            The to-do list that gets out of your way.
+          </h1>
+          <p class="mx-auto mt-6 max-w-xl text-base text-pretty">
+            {productName} turns a messy head into a short, calm list. Capture anything in a second,
+            plan your day in one view, and pick up exactly where you left off on any device.
+          </p>
+          <div class="mt-10 flex flex-col items-stretch justify-center gap-3 sm:flex-row sm:items-center">
+            <a href="#pricing" class={pillPrimary}>Start for free</a>
+            <a href="#demo" class={pillSecondary}>Try the demo</a>
+          </div>
+        </div>
+
+        <!-- Interactive demo -->
+        <div id="demo" class="relative mx-auto mt-20 max-w-xl scroll-mt-28">
+          <div class="mesh-gradient absolute -inset-x-24 -inset-y-12 -z-10 opacity-40 dark:opacity-30" aria-hidden="true"></div>
+          <div class="overflow-hidden rounded-2xl border border-divider bg-card shadow-[0_2px_2px_rgba(0,0,0,0.04),0_8px_16px_-4px_rgba(0,0,0,0.08)]">
+            <div class="flex items-center justify-between border-b border-divider px-5 py-3">
+              <h2 class="text-sm font-semibold text-ink">Today</h2>
+              <p id="demo-count" class="font-mono text-xs" aria-live="polite">
+                {starterTasks.filter((t) => !t.done).length} left
+              </p>
+            </div>
+            <form id="demo-form" class="flex gap-2 border-b border-divider p-3">
+              <label for="demo-input" class="sr-only">New task</label>
+              <input
+                id="demo-input"
+                name="task"
+                type="text"
+                autocomplete="off"
+                maxlength="80"
+                placeholder="Add a task, e.g. Buy oat milk…"
+                class="h-10 min-w-0 flex-1 rounded-sm border border-divider bg-card px-3 text-sm text-ink placeholder:text-secondary focus-visible:outline-2"
+              />
+              <button type="submit" class="h-10 shrink-0 rounded-sm bg-ink px-4 font-medium text-canvas hover:opacity-90">
+                Add
+              </button>
+            </form>
+            <ul id="demo-list" class="divide-y divide-divider" aria-label="Today’s tasks">
+              {starterTasks.map((task) => (
+                <li class="group flex items-center gap-3 px-5 py-1">
+                  <label class="flex min-h-11 flex-1 cursor-pointer items-center gap-3 text-ink has-checked:text-secondary has-checked:line-through">
+                    <input type="checkbox" checked={task.done} class="size-4 shrink-0 accent-ink" />
+                    <span class="text-left">{task.text}</span>
+                  </label>
+                  <button
+                    type="button"
+                    data-delete
+                    aria-label={`Delete “${task.text}”`}
+                    class="grid size-9 place-items-center rounded-full text-secondary opacity-100 hover:bg-panel hover:text-ink sm:opacity-0 sm:group-hover:opacity-100 sm:focus-visible:opacity-100"
+                  >
+                    <svg viewBox="0 0 24 24" class="size-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"></path></svg>
+                  </button>
+                </li>
+              ))}
+            </ul>
+            <p id="demo-empty" hidden class="px-5 py-8 text-center">All clear. Enjoy the quiet.</p>
+          </div>
+          <p class="mt-4 text-center text-xs">This is a live demo. Your tasks stay in this tab.</p>
+        </div>
+
+        <template id="demo-item">
+          <li class="group flex items-center gap-3 px-5 py-1">
+            <label class="flex min-h-11 flex-1 cursor-pointer items-center gap-3 text-ink has-checked:text-secondary has-checked:line-through">
+              <input type="checkbox" class="size-4 shrink-0 accent-ink" />
+              <span class="text-left"></span>
+            </label>
+            <button
+              type="button"
+              data-delete
+              class="grid size-9 place-items-center rounded-full text-secondary opacity-100 hover:bg-panel hover:text-ink sm:opacity-0 sm:group-hover:opacity-100 sm:focus-visible:opacity-100"
+            >
+              <svg viewBox="0 0 24 24" class="size-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"></path></svg>
+            </button>
+          </li>
+        </template>
+      </section>
+
+      <!-- Platforms strip -->
+      <section aria-label="Platforms" class="border-y border-divider px-6 py-8">
+        <ul class="mx-auto flex max-w-4xl flex-wrap items-center justify-center gap-x-10 gap-y-3 font-mono text-xs uppercase tracking-wider">
+          <li>Web</li>
+          <li>iOS</li>
+          <li>Android</li>
+          <li>macOS</li>
+          <li>Windows</li>
+          <li>Browser extension</li>
+        </ul>
+      </section>
+
+      <!-- Features -->
+      <section id="features" class="scroll-mt-16 px-6 py-24 sm:py-32">
+        <div class="mx-auto max-w-6xl">
+          <div class="max-w-2xl">
+            <p class={eyebrow}>Features</p>
+            <h2 class={`mt-4 ${sectionHeading}`}>Less managing your list. More finishing it.</h2>
+            <p class="mt-4 text-base">
+              Every feature earns its place by saving you a step. No boards to configure, no fields to fill.
+            </p>
+          </div>
+          <ul class="mt-14 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            {features.map((feature) => (
+              <li class="rounded-xl border border-divider bg-card p-6">
+                <svg viewBox="0 0 24 24" class="size-6 text-ink" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d={feature.icon}></path>
+                </svg>
+                <h3 class="mt-5 text-xl font-semibold tracking-[-0.4px] text-ink">{feature.title}</h3>
+                <p class="mt-2">{feature.body}</p>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+
+      <!-- Quick add -->
+      <section id="quick-add" class="scroll-mt-16 border-y border-divider bg-card px-6 py-24 sm:py-32">
+        <div class="mx-auto grid max-w-6xl items-center gap-12 lg:grid-cols-2">
+          <div>
+            <p class={eyebrow}>Quick add</p>
+            <h2 class={`mt-4 ${sectionHeading}`}>Write it the way you think it.</h2>
+            <p class="mt-4 max-w-lg text-base">
+              One line of plain language becomes a fully scheduled task. Dates, times, projects and priority
+              are picked out as you type, so you never open a form.
+            </p>
+            <dl class="mt-8 grid max-w-md grid-cols-[auto_1fr] gap-x-6 gap-y-3">
+              <dt class="font-mono text-ink">tomorrow 4pm</dt><dd>Due date and time</dd>
+              <dt class="font-mono text-ink">#work</dt><dd>Project</dd>
+              <dt class="font-mono text-ink">@sam</dt><dd>Assignee on shared lists</dd>
+              <dt class="font-mono text-ink">!high</dt><dd>Priority</dd>
+              <dt class="font-mono text-ink">every monday</dt><dd>Repeats</dd>
+            </dl>
+          </div>
+          <figure class="rounded-xl border border-divider bg-canvas p-4 font-mono text-sm">
+            <figcaption class="sr-only">How a quick-add line is turned into a task</figcaption>
+            <div class="rounded-sm border border-divider bg-card px-3 py-2.5 text-ink">
+              Call Sam about the venue tomorrow 4pm #work !high<span class="ml-0.5 inline-block h-4 w-px translate-y-0.5 bg-ink motion-safe:animate-pulse" aria-hidden="true"></span>
+            </div>
+            <div class="mt-4 rounded-sm border border-divider bg-card p-4">
+              <p class="font-sans text-base font-medium text-ink">Call Sam about the venue</p>
+              <ul class="mt-3 flex flex-wrap gap-2 text-xs">
+                <li class="rounded-full border border-divider px-2.5 py-1">Tomorrow · 4:00 PM</li>
+                <li class="rounded-full border border-divider px-2.5 py-1">Work</li>
+                <li class="rounded-full border border-divider px-2.5 py-1">High priority</li>
+              </ul>
+            </div>
+          </figure>
+        </div>
+      </section>
+
+      <!-- Pricing -->
+      <section id="pricing" class="scroll-mt-16 px-6 py-24 sm:py-32">
+        <div class="mx-auto max-w-6xl">
+          <div class="mx-auto max-w-2xl text-center">
+            <p class={eyebrow}>Pricing</p>
+            <h2 class={`mt-4 ${sectionHeading}`}>Free for your own lists. Fair when you grow.</h2>
+          </div>
+          <ul class="mt-14 grid gap-4 lg:grid-cols-3">
+            {plans.map((plan) => (
+              <li
+                class:list={[
+                  'flex flex-col rounded-2xl border bg-card p-8',
+                  plan.featured ? 'border-ink' : 'border-divider',
+                ]}
+              >
+                <div class="flex items-center justify-between">
+                  <h3 class="text-xl font-semibold tracking-[-0.4px] text-ink">{plan.name}</h3>
+                  {plan.featured && (
+                    <span class="rounded-full bg-ink px-2.5 py-0.5 font-mono text-xs text-canvas">Most popular</span>
+                  )}
+                </div>
+                <p class="mt-2">{plan.blurb}</p>
+                <p class="mt-6 flex items-baseline gap-2">
+                  <span class="text-5xl font-semibold tracking-[-2.4px] text-ink">{plan.price}</span>
+                  <span>{plan.period}</span>
+                </p>
+                <ul class="mt-6 flex-1 space-y-3">
+                  {plan.perks.map((perk) => (
+                    <li class="flex gap-3">
+                      <svg viewBox="0 0 24 24" class="mt-0.5 size-4 shrink-0 text-ink" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7"></path></svg>
+                      {perk}
+                    </li>
+                  ))}
+                </ul>
+                <a href="#main" class:list={['mt-8', plan.featured ? pillPrimary : pillSecondary]}>{plan.cta}</a>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+
+      <!-- FAQ -->
+      <section id="faq" class="scroll-mt-16 border-t border-divider px-6 py-24 sm:py-32">
+        <div class="mx-auto max-w-3xl">
+          <p class={eyebrow}>FAQ</p>
+          <h2 class={`mt-4 ${sectionHeading}`}>Questions, answered.</h2>
+          <div class="mt-10 divide-y divide-divider border-y border-divider">
+            {faqs.map((item) => (
+              <details class="group py-5">
+                <summary class="flex cursor-pointer list-none items-center justify-between gap-4 text-base font-medium text-ink [&::-webkit-details-marker]:hidden">
+                  {item.q}
+                  <svg viewBox="0 0 24 24" class="size-5 shrink-0 transition-transform group-open:rotate-45 motion-reduce:transition-none" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg>
+                </summary>
+                <p class="mt-3 max-w-2xl text-base">{item.a}</p>
+              </details>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <!-- CTA -->
+      <section class="border-t border-divider px-6 py-24">
+        <div class="mx-auto max-w-2xl text-center">
+          <h2 class="text-[40px] leading-[44px] font-semibold tracking-[-2px] text-balance text-ink sm:text-5xl sm:leading-[52px] sm:tracking-[-2.4px]">
+            Clear your head in the next minute.
+          </h2>
+          <p class="mt-5 text-base">Free forever for personal use. No credit card required.</p>
+          <div class="mt-8 flex flex-col items-stretch justify-center gap-3 sm:flex-row sm:items-center">
+            <a href="#pricing" class={pillPrimary}>Start for free</a>
+            <a href="#features" class={pillSecondary}>Explore features</a>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="border-t border-divider px-6 py-16">
+      <div class="mx-auto flex max-w-6xl flex-col gap-10 sm:flex-row sm:justify-between">
+        <div>
+          <p class="text-base font-semibold tracking-[-0.4px] text-ink">{productName}</p>
+          <p class="mt-2 max-w-xs">The to-do list that gets out of your way.</p>
+        </div>
+        <nav aria-label="Footer" class="grid grid-cols-2 gap-x-16 gap-y-2">
+          <a href="#features" class="hover:text-ink">Features</a>
+          <a href="#pricing" class="hover:text-ink">Pricing</a>
+          <a href="#quick-add" class="hover:text-ink">Quick add</a>
+          <a href="#faq" class="hover:text-ink">FAQ</a>
+        </nav>
+      </div>
+      <p class="mx-auto mt-12 max-w-6xl text-xs">© {new Date().getFullYear()} {productName}. All rights reserved.</p>
+    </footer>
+
+    <script>
+      const form = document.querySelector<HTMLFormElement>('#demo-form');
+      const input = document.querySelector<HTMLInputElement>('#demo-input');
+      const list = document.querySelector<HTMLUListElement>('#demo-list');
+      const count = document.querySelector<HTMLElement>('#demo-count');
+      const empty = document.querySelector<HTMLElement>('#demo-empty');
+      const template = document.querySelector<HTMLTemplateElement>('#demo-item');
+
+      function refresh() {
+        if (!list || !count || !empty) return;
+        const items = list.querySelectorAll('li');
+        const left = list.querySelectorAll('input[type="checkbox"]:not(:checked)').length;
+        count.textContent = `${left} left`;
+        empty.hidden = items.length > 0;
+      }
+
+      form?.addEventListener('submit', (event) => {
+        event.preventDefault();
+        const text = input?.value.trim();
+        if (!text || !template || !list) return;
+        const item = template.content.firstElementChild?.cloneNode(true) as HTMLLIElement;
+        const label = item.querySelector('span');
+        const remove = item.querySelector('[data-delete]');
+        if (label) label.textContent = text;
+        remove?.setAttribute('aria-label', `Delete “${text}”`);
+        list.prepend(item);
+        if (input) input.value = '';
+        refresh();
+      });
+
+      list?.addEventListener('change', refresh);
+      list?.addEventListener('click', (event) => {
+        const button = (event.target as Element).closest('[data-delete]');
+        if (!button) return;
+        button.closest('li')?.remove();
+        refresh();
+        input?.focus();
+      });
+    </script>
+  </body>
 </html>
